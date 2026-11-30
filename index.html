@@ -48,15 +48,15 @@
 
     <nav class="nav-menu">
       <ul class="nav-links">
-        <li><a href="#dashboard" class="nav-link active" data-section="dashboard"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a></li>
-        <li><a href="#students" class="nav-link" data-section="students"><i class="fas fa-user-graduate"></i><span>Students</span><span class="nav-count" id="navStudentCount">0</span></a></li>
-        <li><a href="#faculty" class="nav-link" data-section="faculty"><i class="fas fa-chalkboard-teacher"></i><span>Faculty</span><span class="nav-count" id="navFacultyCount">0</span></a></li>
-        <li><a href="#courses" class="nav-link" data-section="courses"><i class="fas fa-book-open"></i><span>Courses</span></a></li>
-        <li><a href="#departments" class="nav-link" data-section="departments"><i class="fas fa-building-columns"></i><span>Departments</span></a></li>
-        <li><a href="#attendance" class="nav-link" data-section="attendance"><i class="fas fa-calendar-check"></i><span>Attendance</span></a></li>
-        <li><a href="#timetable" class="nav-link" data-section="timetable"><i class="fas fa-clock"></i><span>Timetable</span></a></li>
-        <li><a href="#academics" class="nav-link" data-section="academics"><i class="fas fa-award"></i><span>Grades &amp; Fees</span></a></li>
-        <li><a href="#reports" class="nav-link" data-section="reports"><i class="fas fa-file-export"></i><span>Reports</span></a></li>
+        <li><a href="#dashboard" class="nav-link active" data-section="dashboard"><svg class="nav-svg" viewBox="0 0 20 20" fill="none"><rect x="2.5" y="2.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="11.5" y="2.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="2.5" y="11.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="11.5" y="11.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg><span>Dashboard</span></a></li>
+        <li><a href="#students" class="nav-link" data-section="students"><svg class="nav-svg" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="6.5" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M4 16.5C4 13.5 6.7 11.5 10 11.5C13.3 11.5 16 13.5 16 16.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Students</span><span class="nav-count" id="navStudentCount">0</span></a></li>
+        <li><a href="#faculty" class="nav-link" data-section="faculty"><svg class="nav-svg" viewBox="0 0 20 20" fill="none"><path d="M3 4.5H17V13.5H3V4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 17H13M10 13.5V17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Faculty</span><span class="nav-count" id="navFacultyCount">0</span></a></li>
+        <li><a href="#courses" class="nav-link" data-section="courses"><svg class="nav-svg" viewBox="0 0 20 20" fill="none"><path d="M3.5 4.5C5.8 3.7 8.2 4 10 5.3C11.8 4 14.2 3.7 16.5 4.5V15.5C14.2 14.7 11.8 15 10 16.3C8.2 15 5.8 14.7 3.5 15.5V4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 5.3V16.3" stroke="currentColor" stroke-width="1.7"/></svg><span>Courses</span></a></li>
+        <li><a href="#departments" class="nav-link" data-section="departments"><svg class="nav-svg" viewBox="0 0 20 20" fill="none"><path d="M3 8L10 3.5L17 8H3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 8V15M10 8V15M15 8V15M3 16.5H17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Departments</span></a></li>
+        <li><a href="#attendance" class="nav-link" data-section="attendance"><svg class="nav-svg" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M7 2.5V5.5M13 2.5V5.5M7 11.5L9.2 13.5L13.5 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Attendance</span></a></li>
+        <li><a href="#timetable" class="nav-link" data-section="timetable"><svg class="nav-svg" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.7"/><path d="M10 6V10L13 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Timetable</span></a></li>
+        <li><a href="#academics" class="nav-link" data-section="academics"><svg class="nav-svg" viewBox="0 0 20 20" fill="none"><path d="M10 2.8L12.1 7.1L16.8 7.8L13.4 11.1L14.2 15.8L10 13.6L5.8 15.8L6.6 11.1L3.2 7.8L7.9 7.1L10 2.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Grades &amp; Fees</span></a></li>
+        <li><a href="#reports" class="nav-link" data-section="reports"><svg class="nav-svg" viewBox="0 0 20 20" fill="none"><path d="M4 16V11M8.5 16V7M13 16V9.5M17.5 16V4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Reports</span></a></li>
       </ul>
     </nav>
 
@@ -108,45 +108,49 @@
       <section id="dashboard" class="content-section active">
         <!-- Interactive KPI Cards -->
         <div class="kpi-grid">
-          <div class="kpi-card clickable-card" data-goto="students">
-            <div class="kpi-icon blue"><i class="fas fa-user-graduate"></i></div>
-            <div class="kpi-body">
+          <div class="kpi-card kpi-blue clickable-card" data-goto="students">
+            <div class="kpi-head">
               <span class="kpi-label">Students</span>
-              <div class="kpi-val-row">
-                <h2 class="kpi-value mono" id="statTotalStudents">0</h2>
-                <span class="kpi-trend positive" id="statActiveStudents">0 Active</span>
-              </div>
+              <span class="kpi-arrow">View →</span>
             </div>
+            <div class="kpi-main">
+              <h2 class="kpi-value mono" id="statTotalStudents">0</h2>
+              <svg class="kpi-spark" viewBox="0 0 64 24" fill="none"><polyline points="2,20 14,15 26,17 38,9 50,11 62,4" stroke="#1A56DB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="kpi-trend positive" id="statActiveStudents">0 Active</span>
           </div>
-          <div class="kpi-card clickable-card" data-goto="faculty">
-            <div class="kpi-icon indigo"><i class="fas fa-chalkboard-teacher"></i></div>
-            <div class="kpi-body">
+          <div class="kpi-card kpi-indigo clickable-card" data-goto="faculty">
+            <div class="kpi-head">
               <span class="kpi-label">Faculty</span>
-              <div class="kpi-val-row">
-                <h2 class="kpi-value mono" id="statTotalFaculty">0</h2>
-                <span class="kpi-trend neutral">Instructors</span>
-              </div>
+              <span class="kpi-arrow">View →</span>
             </div>
+            <div class="kpi-main">
+              <h2 class="kpi-value mono" id="statTotalFaculty">0</h2>
+              <svg class="kpi-spark" viewBox="0 0 64 24" fill="none"><polyline points="2,18 16,18 28,13 42,13 52,7 62,7" stroke="#4338CA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="kpi-trend neutral">Instructors</span>
           </div>
-          <div class="kpi-card clickable-card" data-goto="courses">
-            <div class="kpi-icon cyan"><i class="fas fa-book-open"></i></div>
-            <div class="kpi-body">
+          <div class="kpi-card kpi-cyan clickable-card" data-goto="courses">
+            <div class="kpi-head">
               <span class="kpi-label">Courses</span>
-              <div class="kpi-val-row">
-                <h2 class="kpi-value mono" id="statTotalCourses">0</h2>
-                <span class="kpi-trend neutral" id="statTotalDepts">6 Depts</span>
-              </div>
+              <span class="kpi-arrow">View →</span>
             </div>
+            <div class="kpi-main">
+              <h2 class="kpi-value mono" id="statTotalCourses">0</h2>
+              <svg class="kpi-spark" viewBox="0 0 64 24" fill="none"><rect x="4" y="13" width="8" height="9" rx="2" fill="#0891B2" fill-opacity="0.35"/><rect x="18" y="9" width="8" height="13" rx="2" fill="#0891B2" fill-opacity="0.55"/><rect x="32" y="11" width="8" height="11" rx="2" fill="#0891B2" fill-opacity="0.75"/><rect x="46" y="4" width="8" height="18" rx="2" fill="#0891B2"/></svg>
+            </div>
+            <span class="kpi-trend neutral" id="statTotalDepts">6 Depts</span>
           </div>
-          <div class="kpi-card clickable-card" data-goto="attendance">
-            <div class="kpi-icon emerald"><i class="fas fa-chart-line"></i></div>
-            <div class="kpi-body">
+          <div class="kpi-card kpi-emerald clickable-card" data-goto="attendance">
+            <div class="kpi-head">
               <span class="kpi-label">Attendance</span>
-              <div class="kpi-val-row">
-                <h2 class="kpi-value mono" id="statAvgAttendance">0%</h2>
-                <span class="kpi-trend positive">This Term</span>
-              </div>
+              <span class="kpi-arrow">View →</span>
             </div>
+            <div class="kpi-main">
+              <h2 class="kpi-value mono" id="statAvgAttendance">0%</h2>
+              <svg class="kpi-spark" viewBox="0 0 64 24" fill="none"><polyline points="2,14 14,11 26,15 38,8 50,6 62,5" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="kpi-trend positive">This Term</span>
           </div>
         </div>
 

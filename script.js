@@ -768,29 +768,29 @@ function renderCourses() {
     return;
   }
 
-  grid.innerHTML = filtered.map(c => `
-    <div class="entity-card">
-      <div class="entity-card-top">
-        <div>
+  grid.innerHTML = filtered.map(c => {
+    const facName = getFacultyName(c.faculty_id);
+    const initials = facName.split(" ").filter(w => !w.endsWith(".")).map(p => p[0]).join("").slice(0, 2).toUpperCase() || "FA";
+    return `
+      <div class="entity-card">
+        <div class="course-ribbon">
           <span class="code-pill">${escapeHtml(c.code)}</span>
-          <h3 style="margin-top:8px;">${escapeHtml(c.name)}</h3>
+          <span class="badge badge-graduated">${c.credits} Credits</span>
         </div>
-        <span class="badge badge-graduated">${c.credits} Credits</span>
-      </div>
-      <div class="entity-meta">
-        <span><i class="fas fa-building-columns"></i> ${escapeHtml(c.department)}</span>
-        <span><i class="fas fa-chalkboard-teacher"></i> ${escapeHtml(getFacultyName(c.faculty_id))}</span>
-        <span><i class="fas fa-clock"></i> ${escapeHtml(c.schedule)}</span>
-      </div>
-      <div class="entity-card-footer">
-        <span class="cell-sub mono">ID #${c.id}</span>
-        <div class="action-btns">
-          <button class="icon-btn" title="Edit Course" onclick="openCourseModal(${c.id})"><i class="fas fa-pen"></i></button>
-          <button class="icon-btn btn-danger-icon" title="Delete Course" onclick="deleteCourse(${c.id})"><i class="fas fa-trash"></i></button>
+        <h3>${escapeHtml(c.name)}</h3>
+        <div class="entity-meta">
+          <span><i class="fas fa-building-columns"></i> ${escapeHtml(c.department)}</span>
+          <span><i class="fas fa-clock"></i> ${escapeHtml(c.schedule)}</span>
         </div>
-      </div>
-    </div>
-  `).join("");
+        <div class="entity-card-footer">
+          <span class="instructor-chip"><span class="instructor-dot">${escapeHtml(initials)}</span>${escapeHtml(facName)}</span>
+          <div class="action-btns">
+            <button class="icon-btn" title="Edit Course" onclick="openCourseModal(${c.id})"><i class="fas fa-pen"></i></button>
+            <button class="icon-btn btn-danger-icon" title="Delete Course" onclick="deleteCourse(${c.id})"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
 }
 
 function openCourseModal(id = null) {
@@ -881,6 +881,16 @@ function deleteCourse(id) {
 }
 
 // -------------------- 5. Departments CRUD --------------------
+function getDeptEmblemSvg(name) {
+  const n = name.toLowerCase();
+  if (n.includes("computer")) return `<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 6L3 10L7 14M13 6L17 10L13 14M11 4L9 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  if (n.includes("electron")) return `<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="6" y="6" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 2.5V6M12 2.5V6M8 14V17.5M12 14V17.5M2.5 8H6M2.5 12H6M14 8H17.5M14 12H17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  if (n.includes("mechan")) return `<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M10 2.5V5M10 15V17.5M2.5 10H5M15 10H17.5M4.7 4.7L6.5 6.5M13.5 13.5L15.3 15.3M15.3 4.7L13.5 6.5M6.5 13.5L4.7 15.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
+  if (n.includes("civil")) return `<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 16H17M5 16V10C5 7.2 7.2 5 10 5C12.8 5 15 7.2 15 10V16M10 5V16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
+  if (n.includes("business")) return `<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3.5 15.5L8 11L11.5 13.5L16.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 6.5H16.5V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return `<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 16L10 3.5L16 16H4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
+}
+
 function renderDepartments() {
   const q = document.getElementById("deptSearchInput").value.trim().toLowerCase();
   const filtered = state.departments.filter(d =>
@@ -895,13 +905,20 @@ function renderDepartments() {
     return `
       <div class="entity-card">
         <div class="entity-card-top">
-          <h3>${escapeHtml(d.name)}</h3>
+          <div class="dept-emblem-row">
+            <div class="dept-emblem">${getDeptEmblemSvg(d.name)}</div>
+            <div>
+              <h3>${escapeHtml(d.name)}</h3>
+              <span class="cell-sub">Head: <strong>${escapeHtml(d.head)}</strong></span>
+            </div>
+          </div>
           <span class="code-pill">Est. ${d.established_year}</span>
         </div>
         <p class="card-sub">${escapeHtml(d.description)}</p>
-        <div class="entity-meta">
-          <span><i class="fas fa-user-tie"></i> Head: <strong>${escapeHtml(d.head)}</strong></span>
-          <span><i class="fas fa-users"></i> ${stuCount} Students · ${facCount} Faculty · ${crsCount} Courses</span>
+        <div class="dept-stat-strip">
+          <div><strong>${stuCount}</strong><span>Students</span></div>
+          <div><strong>${facCount}</strong><span>Faculty</span></div>
+          <div><strong>${crsCount}</strong><span>Courses</span></div>
         </div>
         <div class="entity-card-footer">
           <span class="cell-sub mono">Dept #${d.id}</span>
