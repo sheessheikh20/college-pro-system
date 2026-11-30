@@ -6,7 +6,6 @@ A modern, responsive, frontend-only **College Management System** built with HTM
 - **Vercel (Primary):** https://college-pro-system.vercel.app
 - **GitHub Pages (Mirror):** https://sheessheikh20.github.io/college-pro-system/
 - **YouTube Demo:** https://www.youtube.com/watch?v=02HngakLNLE
-- **Task / Blog Submission:** https://www.freeinternships.in/blog/college-management-system-das015057
 - **Task Portal:** https://www.freeinternships.in/blog/
 
 ---
