@@ -2,6 +2,11 @@
 
 A modern, responsive, frontend-only **College Management System** built with HTML5, CSS3, and Vanilla JavaScript.
 
+### Live Deployments
+- **Vercel (Primary):** https://college-pro-system.vercel.app
+- **GitHub Pages (Mirror):** https://sheessheikh20.github.io/college-pro-system/
+- **GitHub Repository:** https://github.com/sheessheikh20/college-pro-system
+
 ---
 
 ## Project Overview
