@@ -1,7 +1,6 @@
 /**
  * CollegePro — Institutional Academic ERP
  * Frontend-only SPA using JavaScript arrays/objects + localStorage persistence.
- * Task ID: WD-COL-001 | Data Alcott Systems
  */
 
 const STORAGE_KEY = "collegepro_data_v1";

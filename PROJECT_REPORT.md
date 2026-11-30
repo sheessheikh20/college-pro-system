@@ -1,8 +1,7 @@
 # Project Report: CollegePro — College Management System
 
-**Internship Task ID:** WD-COL-001  
+**Project:** CollegePro Institutional Academic ERP  
 **Domain:** Education & College Administration  
-**Organization:** Data Alcott Systems (`www.freeinternships.in`)  
 
 ---
 

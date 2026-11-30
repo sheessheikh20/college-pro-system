@@ -1,8 +1,6 @@
 # CollegePro — College Management System
 
-**Task ID:** `WD-COL-001` | **Student Code:** `DAS-COL-001`  
-**Company:** Data Alcott Systems ([freeinternships.in](https://www.freeinternships.in/blog/))  
-**Task Submission Blog Link:** https://www.freeinternships.in/blog/
+A modern, responsive, frontend-only **College Management System** built with HTML5, CSS3, and Vanilla JavaScript.
 
 ---
 
@@ -42,12 +40,12 @@
 ## Project Structure
 
 ```text
-free internship/
+college-pro-system/
 ├── index.html          # Semantic HTML5 layout & all module sections/modals
 ├── style.css           # Responsive CSS3 styling, #1A56DB palette, dark mode, print styles
 ├── script.js           # JavaScript data store, CRUD logic, localStorage, CSV export
 ├── README.md           # Project documentation & setup guide
-└── PROJECT_REPORT.md   # 1-2 page internship project report
+└── PROJECT_REPORT.md   # 1-2 page project report
 ```
 
 ---
